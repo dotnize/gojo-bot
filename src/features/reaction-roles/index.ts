@@ -46,7 +46,7 @@ function buildPanelEmbed(panel: ReactionRolePanel): EmbedBuilder {
 
       return option.description ? `${role} - ${option.description}` : role;
     })
-    .join("\n");
+    .join("\n\n");
 
   return new EmbedBuilder()
     .setColor(panel.color)
