@@ -5,14 +5,14 @@ OpenAI's latest Luna model.
 
 ## Features
 
-- **Ask Gojo**: use `/ask`, mention Gojo, or reply to Gojo. It reads recent channel messages and
-  the reply chain for context.
-- **Translate to English**: right-click a message → **Apps** → **Translate to English**. Built for
+- **Ask Gojo**: use `/ask`, mention Gojo, or reply to Gojo.
+- **Translate to English**: right-click a message → **Apps** → **Translate to English**. Supports
   Filipino/Tagalog, Cebuano/Bisaya, Mandarin, and mixed messages.
-- **Catch-up**: `/catch-up` summarizes recent messages privately, with a **Share** button. It can
-  also post summaries automatically every 70 messages in chosen channels.
-- **Community tools**: reaction roles, a server info message, and `/embed` and `/say` for managed
-  posts.
+- **Catch-up**: `/catch-up` summarizes recent messages privately. Chosen channels can also get
+  automatic summaries.
+- **Join/leave logs**: who joined and who likely invited them, and who left, was kicked, or was
+  banned.
+- **Community tools**: reaction roles, a server info message, and `/embed` and `/say`.
 
 See [language tools](./docs/language-tools.md) for translation and catch-up details, including
 privacy and limits.
@@ -20,33 +20,20 @@ privacy and limits.
 ## Setup
 
 1. Run `pnpm install`.
-2. Copy `.env.example` to `.env` and fill in your Discord token, application ID, OpenAI API key,
-   and channel IDs. Set `DISCORD_GUILD_ID` during development so commands update instantly.
-3. Enable the **Message Content Intent** in the Discord Developer Portal.
-4. Run `pnpm deploy-cmds` to register commands. Run it again whenever a command definition changes.
-5. Run `pnpm dev` to start the bot in watch mode, or `pnpm start` in production.
+2. In the Discord Developer Portal, enable the **Message Content Intent**. Join/leave logs also need
+   the **Server Members Intent**.
+3. Copy `.env.example` to `.env` and fill it in. Other feature settings live in
+   `src/features/*/config.ts`.
+4. Run `pnpm deploy-cmds` to register commands, and again whenever a command definition changes.
+5. Run `pnpm dev` for watch mode, or `pnpm start` in production. Keep `data/` on persistent storage
+   and run only one bot process.
 
-Run `pnpm check` to format and lint.
+The bot needs these permissions beyond reading and sending messages and embeds:
 
-## Configuration
-
-Feature settings live in `src/features/*/config.ts`:
-
-| Feature                     | File                           | Then run          |
-| --------------------------- | ------------------------------ | ----------------- |
-| Automated catch-up channels | `automated-catch-up/config.ts` | Restart the bot   |
-| Reaction role panels        | `reaction-roles/config.ts`     | `/reaction-roles` |
-| Server info message         | `server-info/config.ts`        | `/server-info`    |
-
-Automated catch-up saves progress in `data/automated-catch-up/`. Keep it on persistent storage and
-run only one bot process. For reaction roles, the bot's highest role must be above every role it
-assigns.
-
-## Adding a command
-
-Add a `.ts` file one level below `src/commands`, such as `src/commands/general/ping.ts`, and
-default-export `defineCommand(...)` or `defineMessageCommand(...)` from `#/lib/commands.ts`.
-Commands are discovered automatically. The folder name is the command's category in `/help`.
+- **Reaction roles**: Manage Roles and Manage Messages, with the bot's role above every role it
+  assigns.
+- **Join/leave logs**: View Audit Log, Manage Server, and Manage Channels.
+- **Automatic catch-ups**: Create Public Threads and Send Messages in Threads.
 
 ## License
 

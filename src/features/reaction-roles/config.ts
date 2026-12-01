@@ -1,6 +1,7 @@
 import { getEnv } from "#/config.ts";
 
 export interface ReactionRoleOption {
+  readonly description?: string;
   readonly emoji: string;
   readonly label: string;
   readonly roleId: string;
@@ -26,10 +27,31 @@ export const reactionRolePanels = [
     color: 0x5865f2,
     enabled: true,
     options: [
-      { emoji: "🧱", label: "Roblox", roleId: "1553062033694662656" },
-      { emoji: "🎯", label: "FPS Games", roleId: "1553062052850049044" },
+      {
+        emoji: "🧱",
+        label: "Roblox Party Games",
+        description: "adventure, horror, etc.",
+        roleId: "1553062033694662656",
+      },
+      {
+        emoji: "🎭",
+        label: "Roblox Larp",
+        description: "Gakuran, Ishin, Kizuna, etc.",
+        roleId: "1577457267668815912",
+      },
+      {
+        emoji: "🔫",
+        label: "Valorant/CS2",
+        description: "or any other FPS games",
+        roleId: "1577457678114885864",
+      },
+      {
+        emoji: "🎮",
+        label: "Random Steam/PC games",
+        description: "any PC games you want to party up for",
+        roleId: "1577457710637649970",
+      },
       { emoji: "⛏️", label: "Minecraft", roleId: "1553062082918883499" },
-      { emoji: "🎉", label: "Party Games", roleId: "1553062106234880151" },
       { emoji: "🎬", label: "Movie Nights", roleId: "1553062127504330793" },
     ],
   },

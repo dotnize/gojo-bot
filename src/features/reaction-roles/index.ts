@@ -40,7 +40,13 @@ export function isReactionRolePanelMessage(message: Message): boolean {
 }
 
 function buildPanelEmbed(panel: ReactionRolePanel): EmbedBuilder {
-  const options = panel.options.map((option) => `${option.emoji}  <@&${option.roleId}>`).join("\n");
+  const options = panel.options
+    .map((option) => {
+      const role = `${option.emoji}  <@&${option.roleId}>`;
+
+      return option.description ? `${role} - ${option.description}` : role;
+    })
+    .join("\n");
 
   return new EmbedBuilder()
     .setColor(panel.color)
@@ -63,7 +69,8 @@ async function synchronizePanelReactions(
     const key = getReactionKey(reaction);
 
     if (reaction.me && key !== null && !configuredEmoji.has(key)) {
-      await reaction.users.remove(message.client.user.id);
+      // Clear everyone's reactions so retired options don't linger on the panel.
+      await reaction.remove();
     }
   }
 
