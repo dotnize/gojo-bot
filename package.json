@@ -33,7 +33,7 @@
     "lint-staged": "17.6.3",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
-    "tsrs": "7.1.0-beta.tsrs7",
+    "tsrs": "7.1.0-rc.1",
     "typescript": "7.0.2"
   },
   "lint-staged": {
@@ -42,7 +42,7 @@
   "engines": {
     "node": ">=26"
   },
-  "packageManager": "pnpm@12.25.1",
+  "packageManager": "pnpm@12.26.0",
   "intent": {
     "skills": [
       "@tanstack/*"

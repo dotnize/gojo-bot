@@ -9,8 +9,9 @@ export const serverInfoMarkdown = `
 ### :video_game: We usually play
 Roblox • Minecraft • Steam games • whatever looks fun
 
-### :pushpin: Basically
-- Don't be an asshole
+### :pushpin: Rules
+- Don't take everything too seriously, banter and dark jokes are part of the fun
+- But don't be an asshole either. If something feels like too much, call it out or reach out to the mods/admins
 - Any language welcome, but be considerate and speak English when needed
 - Don't be a stranger, join VC sometimes
 `.trim();
