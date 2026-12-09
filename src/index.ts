@@ -17,6 +17,7 @@ const client = new Client({
     GatewayIntentBits.GuildMessages,
     GatewayIntentBits.GuildMessageReactions,
     GatewayIntentBits.MessageContent,
+    GatewayIntentBits.GuildVoiceStates,
     // Login fails if the privileged members intent isn't enabled in the Developer Portal.
     ...(isJoinLeaveLogsConfigured()
       ? [GatewayIntentBits.GuildMembers, GatewayIntentBits.GuildInvites]
