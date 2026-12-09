@@ -6,6 +6,7 @@ import { AutomatedCatchUp } from "#/features/automated-catch-up/index.ts";
 import { isJoinLeaveLogsConfigured } from "#/features/join-leave-logs/config.ts";
 import { JoinLeaveLogs } from "#/features/join-leave-logs/index.ts";
 import { handleReactionRoleChange } from "#/features/reaction-roles/index.ts";
+import { VoicePresence } from "#/features/voice-presence/index.ts";
 import { handleInteraction } from "#/handle-interaction.ts";
 import { createCommandRegistry, loadCommands } from "#/lib/commands.ts";
 
@@ -33,10 +34,12 @@ const client = new Client({
 });
 const automatedCatchUp = new AutomatedCatchUp(client);
 const joinLeaveLogs = new JoinLeaveLogs(client);
+const voicePresence = new VoicePresence(client);
 
 client.once(Events.ClientReady, (readyClient) => {
   console.info(`Ready as ${readyClient.user.tag}.`);
   automatedCatchUp.start();
+  voicePresence.start();
 });
 
 client.on(Events.InteractionCreate, (interaction) => {
@@ -72,6 +75,7 @@ client.on(Events.InviteDelete, (invite) => joinLeaveLogs.handleInviteDelete(invi
 
 async function shutDown(signal: NodeJS.Signals): Promise<void> {
   console.info(`Received ${signal}; disconnecting.`);
+  voicePresence.stop();
   await Promise.all([automatedCatchUp.stop(), joinLeaveLogs.stop()]);
   await client.destroy();
 }
