@@ -3,7 +3,7 @@ import { ChannelType, EmbedBuilder, type Client, type Guild, type Message } from
 import {
   serverInfoChannelId,
   serverInfoMarkdown,
-  translationFeaturesMarkdown,
+  gojoGuideMarkdown,
 } from "#/features/server-info/config.ts";
 
 const serverInfoFooter = "Server info";
@@ -24,7 +24,7 @@ function buildServerInfoEmbeds(): EmbedBuilder[] {
       .setColor(0x5865f2)
       .setDescription(serverInfoMarkdown)
       .setFooter({ text: serverInfoFooter }),
-    new EmbedBuilder().setColor(0x57f287).setDescription(translationFeaturesMarkdown),
+    new EmbedBuilder().setColor(0x57f287).setDescription(gojoGuideMarkdown),
   ];
 }
 

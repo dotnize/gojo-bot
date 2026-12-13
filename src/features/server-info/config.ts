@@ -16,17 +16,20 @@ Roblox • Minecraft • Steam games • whatever looks fun
 - Don't be a stranger, join VC sometimes
 `.trim();
 
-export const translationFeaturesMarkdown = `
-## translation features
+export const gojoGuideMarkdown = `
+## using @Gojo
 
-most members here are Asian and sometimes chat in their own languages, but this is still a global group of friends so we obviously want to make everyone feel welcome and included in the conversations
+most members here are Asian and sometimes chat in their own languages, but this is still a global group of friends so we want everyone to feel included. Gojo helps with that
 
-so the @Gojo bot has these 2 features:
-
+### can't follow the chat?
 - **Translate a message:** right-click a message (or hold on mobile) → Apps → Gojo → Translate to English
-- \`/catch-up\`: just type this command in the chat to translate+summarize recent messages, defaults to recent 50 messages (up to 100)
+- \`/catch-up\` command: translates + summarizes recent messages, defaults to the last 50 (up to 100)
 
 these are private by default, so don't be shy. Nobody will know you used them, unless you click the Share button after :)
+
+### talk to Gojo
+- \`/ask\`, mention @Gojo, or reply to one of Gojo's messages to ask anything
+- \`/help\` lists everything else Gojo can do
 `.trim();
 
 const snowflakePattern = /^\d{17,20}$/;
