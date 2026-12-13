@@ -1,4 +1,4 @@
-import { Client, Events, GatewayIntentBits, Partials } from "discord.js";
+import { ActivityType, Client, Events, GatewayIntentBits, Partials } from "discord.js";
 
 import { handleAskMessage } from "#/commands/general/ask.ts";
 import { getBotConfig } from "#/config.ts";
@@ -31,6 +31,11 @@ const client = new Client({
     Partials.Message,
     Partials.Reaction,
   ],
+  presence: {
+    activities: [
+      { type: ActivityType.Custom, name: "Custom Status", state: "stop bullying me pls" },
+    ],
+  },
 });
 const automatedCatchUp = new AutomatedCatchUp(client);
 const joinLeaveLogs = new JoinLeaveLogs(client);

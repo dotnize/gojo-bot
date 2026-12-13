@@ -26,10 +26,6 @@ most members here are Asian and sometimes chat in their own languages, but this 
 - \`/catch-up\` command: translates + summarizes recent messages, defaults to the last 50 (up to 100)
 
 these are private by default, so don't be shy. Nobody will know you used them, unless you click the Share button after :)
-
-### talk to Gojo
-- \`/ask\`, mention @Gojo, or reply to one of Gojo's messages to ask anything
-- \`/help\` lists everything else Gojo can do
 `.trim();
 
 const snowflakePattern = /^\d{17,20}$/;
