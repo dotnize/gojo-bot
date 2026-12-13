@@ -6,8 +6,8 @@ OpenAI's latest Luna model.
 ## Features
 
 - **Ask Gojo**: use `/ask`, mention Gojo, or reply to Gojo.
-- **Translate to English**: right-click a message → **Apps** → **Translate to English**. Supports
-  Filipino/Tagalog, Cebuano/Bisaya, Mandarin, and mixed messages.
+- **Translate to English**: right-click a message → **Apps** → **Translate to English**. Tuned for
+  Asian languages.
 - **Catch-up**: `/catch-up` summarizes recent messages privately. Chosen channels can also get
   automatic summaries.
 - **Join/leave logs**: who joined and who likely invited them, and who left, was kicked, or was

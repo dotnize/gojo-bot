@@ -9,9 +9,9 @@ the same language. The first version should translate a message only when a memb
 for it, preserve the original message, and clearly label the source and target languages.
 
 Members can use **Apps → Translate to English** on a single message. The result is ephemeral and
-labels the automatically detected source as Filipino/Tagalog, Cebuano/Bisaya, Chinese/Mandarin, or
-a mixture of supported languages. It uses the `gpt-6-luna` model and is intended
-for Simplified, modern, slang, and informal Chinese rather than Traditional Chinese. Messages that
+labels the automatically detected source language or mix. It is tuned for the community's Asian
+languages (most members are Filipino, Cebuano, Taiwanese, and Indonesian/Malaysian), including
+modern, slang, and informal usage, and uses the `gpt-6-luna` model. Messages that
 are already entirely English are returned unchanged.
 The translator can read up to two messages before and two after the selected message to resolve
 meaning, while translating only the selected message.

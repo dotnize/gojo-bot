@@ -18,6 +18,7 @@ const responseColor = 0xf1c40f;
 const errorColor = 0xed4245;
 const embedDescriptionLimit = 4_096;
 const truncationNotice = "\n\n_The rest of the response was cut short._";
+const tipLanguages = ["Tagalog", "Mandarin", "Indonesian", "Malay"] as const;
 const languageTipTopics = [
   "greetings",
   "food",
@@ -87,7 +88,7 @@ function fitEmbedDescription(description: string): string {
 
 function parseBotAnswer(answer: string): BotAnswer {
   const languageTipMatch = answer.match(
-    /(?:^|\n)LANGUAGE_TIP:\s*(Tagalog|Mandarin)\s*\|\s*([^|\n]+)\s*\|\s*([^|\n]+)(?:\s*\|\s*([^|\n]+))?$/iu,
+    /(?:^|\n)LANGUAGE_TIP:\s*(Tagalog|Mandarin|Indonesian|Malay)\s*\|\s*([^|\n]+)\s*\|\s*([^|\n]+)(?:\s*\|\s*([^|\n]+))?$/iu,
   );
 
   if (!languageTipMatch?.index) {
@@ -95,14 +96,16 @@ function parseBotAnswer(answer: string): BotAnswer {
   }
 
   const body = answer.slice(0, languageTipMatch.index).trim();
-  const language = languageTipMatch[1]?.trim();
+  const language = tipLanguages.find(
+    (tipLanguage) => tipLanguage.toLowerCase() === languageTipMatch[1]?.trim().toLowerCase(),
+  );
   const expression = languageTipMatch[2]?.trim();
   const thirdField = languageTipMatch[3]?.trim();
   const fourthField = languageTipMatch[4]?.trim();
   const pinyin = language === "Mandarin" ? thirdField : undefined;
   const meaning = language === "Mandarin" ? fourthField : thirdField;
 
-  return body && language && expression && meaning && (language !== "Tagalog" || !fourthField)
+  return body && language && expression && meaning && (language === "Mandarin" || !fourthField)
     ? { body, languageTip: { expression, language, meaning, ...(pinyin && { pinyin }) } }
     : { body: answer };
 }
@@ -112,12 +115,12 @@ async function askBot(
   currentRequest: AskRequest,
   context: AskContext,
 ): Promise<BotAnswer> {
-  const tipLanguage = randomInt(2) === 0 ? "Tagalog" : "Mandarin";
+  const tipLanguage = tipLanguages[randomInt(tipLanguages.length)] ?? "Tagalog";
   const tipTopic = languageTipTopics[randomInt(languageTipTopics.length)];
   const tipFormat =
     tipLanguage === "Mandarin"
       ? "LANGUAGE_TIP: Mandarin | <one very short casual, informal, or slang expression in Simplified Chinese> | <its matching Hanyu Pinyin with tone marks> | <its English meaning>"
-      : "LANGUAGE_TIP: Tagalog | <one very short casual, informal, or slang expression in Tagalog> | <its English meaning>";
+      : `LANGUAGE_TIP: ${tipLanguage} | <one very short casual, informal, or slang expression in ${tipLanguage === "Malay" ? "Malay as spoken in Malaysia" : tipLanguage}> | <its English meaning>`;
   return withAiTimeout(async (abortController) => {
     const stream = chat({
       adapter: openaiText(aiModel),

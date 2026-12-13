@@ -19,7 +19,7 @@ Roblox • Minecraft • Steam games • whatever looks fun
 export const translationFeaturesMarkdown = `
 ## translation features
 
-most members here are Filipinos and occasionally speak Filipino in the chats, but this is still a global group of friends so we obviously want to make everyone feel welcome and included in the conversations
+most members here are Asian and sometimes chat in their own languages, but this is still a global group of friends so we obviously want to make everyone feel welcome and included in the conversations
 
 so the @Gojo bot has these 2 features:
 

@@ -18,8 +18,11 @@ to help resolve its meaning when they are clearly related. The translator is ins
 unrelated messages and translate only the selected message. Bot and empty nearby messages are
 excluded; if nearby history is unavailable, it translates the selected message alone.
 
-The translator recognizes Filipino/Tagalog, Cebuano/Bisaya, and Simplified Chinese/Mandarin,
-including informal language, slang, and English code-switching. It preserves tone, names, mentions,
+The translator is tuned for Asian languages, since most members are Filipino, Cebuano, Taiwanese,
+and Indonesian/Malaysian. It expects Filipino/Tagalog, Cebuano/Bisaya, Chinese (Simplified or
+Traditional), Indonesian, and Malay, but labels and translates any language, including informal
+language, slang, and English code-switching. Mixed messages are labeled with each language joined
+by `+`. It preserves tone, names, mentions,
 emoji, links, and formatting where possible. Messages already entirely in English are returned
 unchanged and labeled **Already in English**.
 
