@@ -19,9 +19,8 @@ Roblox • Minecraft • Steam games • whatever looks fun
 export const gojoGuideMarkdown = `
 ## using @Gojo
 
-most members here are Asian and sometimes chat in their own languages, but this is still a global group of friends so we want everyone to feel included. Gojo helps with that
+most members here are Asian and sometimes chat in their own languages, but this is still a global group of friends so we want everyone to feel included. Gojo helps with that:
 
-### can't follow the chat?
 - **Translate a message:** right-click a message (or hold on mobile) → Apps → Gojo → Translate to English
 - \`/catch-up\` command: translates + summarizes recent messages, defaults to the last 50 (up to 100)
 

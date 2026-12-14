@@ -1,4 +1,4 @@
-import { EmbedBuilder, MessageFlags, SlashCommandBuilder } from "discord.js";
+import { EmbedBuilder, MessageFlags, PermissionFlagsBits, SlashCommandBuilder } from "discord.js";
 
 import { defineCommand } from "#/lib/commands.ts";
 
@@ -15,7 +15,20 @@ export default defineCommand({
 
   async execute(interaction, commandRegistry) {
     const selectedCategory = interaction.options.getString("category")?.trim().toUpperCase();
-    const commandsByCategory = Map.groupBy(commandRegistry.values(), (command) => command.category);
+    const permissions = interaction.memberPermissions;
+    const usableCommands = [...commandRegistry.values()].filter((command) => {
+      // Mirrors how Discord hides commands from members lacking their default permissions.
+      const required = command.data.toJSON().default_member_permissions;
+
+      if (required == null) {
+        return true;
+      }
+
+      return required === "0"
+        ? (permissions?.has(PermissionFlagsBits.Administrator) ?? false)
+        : (permissions?.has(BigInt(required)) ?? false);
+    });
+    const commandsByCategory = Map.groupBy(usableCommands, (command) => command.category);
     const categories = [...commandsByCategory.keys()].sort((left, right) =>
       left.localeCompare(right),
     );
